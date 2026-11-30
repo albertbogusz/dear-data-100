@@ -52,8 +52,8 @@ void fillBlinkColour(boolean isBlinkOn) {
 }
 
 int parseHrMinSecTime(String time) {
-  var parts = time.split(":");
-  return int(parts[0]) * 3600 + int(parts[1]) * 60 + int(parts[2]);
+  var parts = int(time.split(":"));
+  return parts[0] * 3600 + parts[1] * 60 + parts[2];
 }
 
 String formatTime(int time) {
