@@ -1,11 +1,16 @@
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+
 class Walk {
-  String date;
+  LocalDate date;
+  String dayOfWeek;
   boolean withDog;
   int timeStarted, timeEnded, avgBpm, activeKcal, effort, duration;
   double distance;
 
   Walk(String date, int timeStarted, int timeEnded, boolean withDog, double distance, int avgBpm, int activeKcal, int effort) {
-    this.date = date;
+    this.date = LocalDate.parse(date, DateTimeFormatter.ofPattern("yyyy.MM.dd"));
+    this.dayOfWeek = this.date.getDayOfWeek().toString();
     this.timeStarted = timeStarted;
     this.timeEnded = timeEnded;
     this.withDog = withDog;
