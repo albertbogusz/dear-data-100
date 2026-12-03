@@ -9,6 +9,10 @@ void setup() {
   frameRate(FRAME_RATE);
 
   for (var row : loadTable("walks.csv", "header").rows()) {
+    if (!isRowComplete(row)) {
+      continue;
+    }
+
     walks.add(new Walk (
       row.getString("Date (YYYY.MM.DD)"),
       parseHrMinSecTime(row.getString("Time Started (HH:MM:SS)")),
@@ -49,6 +53,15 @@ boolean isBlinkOn() {
 
 void fillBlinkColour(boolean isBlinkOn) {
   fill(isBlinkOn ? #9db1e8 : #4f76e2);
+}
+
+boolean isRowComplete(TableRow row) {
+  for (var i = 0; i < row.getColumnCount(); i++) {
+    if (row.getString(i).isBlank()) {
+      return false;
+    }
+  }
+  return true;
 }
 
 int parseHrMinSecTime(String time) {
