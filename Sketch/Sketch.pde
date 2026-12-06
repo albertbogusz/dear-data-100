@@ -1,6 +1,6 @@
 ArrayList<Walk> walks = new ArrayList<Walk>();
 final int FRAME_RATE = 120;
-int offset;
+static int offset;
 Text text = new Text();
 
 void setup() {
@@ -37,7 +37,7 @@ void draw() {
   }
 
   for (var walk : walks) {
-    walk.draw(offset);
+    walk.draw();
   }
 
   text.draw();

@@ -26,12 +26,12 @@ class Walk {
     this.duration = this.timeEnded - this.timeStarted;
   }
 
-  void draw(int offset) {
+  void draw() {
     var isBlinking = withDog && isBlinkOn();
     fillBlinkColour(isBlinking);
     circle(
-      map((float)activeKcal * frameCount, 0, width, 0, (float)distance * 100 + offset) / 100 % width,
-      (map((float)avgBpm, 0, height, 0, (float)duration * frameCount) / 100 + random(effort * 0.1) + offset) % height,
+      map((float)activeKcal * frameCount, 0, width, 0, (float)distance * 100 + Sketch.offset) / 100 % width,
+      (map((float)avgBpm, 0, height, 0, (float)duration * frameCount) / 100 + random(effort * 0.1) + Sketch.offset) % height,
       isBlinking ? 6 : 2
       );
   }
