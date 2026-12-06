@@ -1,9 +1,10 @@
 class Text {
   String label = "";
+  final int HIDDEN_FRAMES = 30;
   int size = 12, updatedAt = 0;
 
   void draw() {
-    if (frameCount - updatedAt < 30) {
+    if (frameCount - updatedAt < HIDDEN_FRAMES) {
       return;
     }
 
@@ -16,6 +17,8 @@ class Text {
   void update(String label, int size) {
     this.label = label;
     this.size = size;
-    updatedAt = frameCount;
+
+    // `frameCount` is only 0 in `setup()`
+    updatedAt = frameCount == 0 ? -HIDDEN_FRAMES : frameCount;
   }
 }

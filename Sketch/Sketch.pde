@@ -25,6 +25,9 @@ void setup() {
       row.getInt("Effort (1-10)")
     ));
   }
+
+  // pick initial offset and show the random walk's duration immediately
+  randomiseOffset();
 }
 
 void draw() {
@@ -35,9 +38,7 @@ void draw() {
     tick++;
 
     if (tick % (FRAME_RATE * 1.5) == 0) {
-      var randomWalk = walks.get((int)random(walks.size()));
-      offset = (int)random(randomWalk.duration);
-      text.update(formatTime(randomWalk.duration), randomWalk.effort * 10);
+      randomiseOffset();
     }
   }
 
@@ -46,6 +47,12 @@ void draw() {
   }
 
   text.draw();
+}
+
+void randomiseOffset() {
+  var randomWalk = walks.get((int)random(walks.size()));
+  offset = (int)random(randomWalk.duration);
+  text.update(formatTime(randomWalk.duration), randomWalk.effort * 10);
 }
 
 void keyPressed() {
