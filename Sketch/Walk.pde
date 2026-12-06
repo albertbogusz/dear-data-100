@@ -29,10 +29,23 @@ class Walk {
   void draw() {
     var isBlinking = withDog && isBlinkOn();
     fillBlinkColour(isBlinking);
+
     circle(
-      map(activeKcal * frameCount, 0, width, 0, distance * 100 + Sketch.offset) / 100 % width,
-      (map(avgBpm, 0, height, 0, duration * frameCount) / 100 + random(effort * 0.1) + Sketch.offset) % height,
+      map(
+        activeKcal * frameCount,
+        0,
+        width,
+        0,
+        distance * 100 + Sketch.offset
+      ) / 100 % width,
+      (map(
+        avgBpm,
+        0,
+        height,
+        0,
+        duration * frameCount
+      ) / 100 + random(effort * 0.1) + Sketch.offset) % height,
       isBlinking ? 6 : 2
-      );
+    );
   }
 }
