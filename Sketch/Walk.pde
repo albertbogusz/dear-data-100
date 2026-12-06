@@ -6,9 +6,9 @@ class Walk {
   String dayOfWeek;
   boolean withDog;
   int timeStarted, timeEnded, avgBpm, activeKcal, effort, duration;
-  double distance;
+  float distance;
 
-  Walk(String date, int timeStarted, int timeEnded, boolean withDog, double distance, int avgBpm, int activeKcal, int effort) {
+  Walk(String date, int timeStarted, int timeEnded, boolean withDog, float distance, int avgBpm, int activeKcal, int effort) {
     this.date = LocalDate.parse(date, DateTimeFormatter.ofPattern("yyyy.MM.dd"));
     this.dayOfWeek = this.date.getDayOfWeek().toString();
     this.timeStarted = timeStarted;
@@ -30,8 +30,8 @@ class Walk {
     var isBlinking = withDog && isBlinkOn();
     fillBlinkColour(isBlinking);
     circle(
-      map((float)activeKcal * frameCount, 0, width, 0, (float)distance * 100 + Sketch.offset) / 100 % width,
-      (map((float)avgBpm, 0, height, 0, (float)duration * frameCount) / 100 + random(effort * 0.1) + Sketch.offset) % height,
+      map(activeKcal * frameCount, 0, width, 0, distance * 100 + Sketch.offset) / 100 % width,
+      (map(avgBpm, 0, height, 0, duration * frameCount) / 100 + random(effort * 0.1) + Sketch.offset) % height,
       isBlinking ? 6 : 2
       );
   }

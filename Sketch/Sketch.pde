@@ -18,7 +18,7 @@ void setup() {
       parseHrMinSecTime(row.getString("Time Started (HH:MM:SS)")),
       parseHrMinSecTime(row.getString("Time Ended (HH:MM:SS)")),
       row.getString("With Dog (True/False)").equals("True"),
-      row.getDouble("Distance (km)"),
+      row.getFloat("Distance (km)"),
       row.getInt("Average Heart Rate (BPM)"),
       row.getInt("Active Kilocalories"),
       row.getInt("Effort (1-10)")
