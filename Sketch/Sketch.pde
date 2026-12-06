@@ -23,7 +23,7 @@ void setup() {
       row.getInt("Average Heart Rate (BPM)"),
       row.getInt("Active Kilocalories"),
       row.getInt("Effort (1-10)")
-      ));
+    ));
   }
 }
 
