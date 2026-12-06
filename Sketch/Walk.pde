@@ -32,7 +32,7 @@ class Walk {
 
     circle(
       map(
-        activeKcal * frameCount,
+        activeKcal * Sketch.tick,
         0,
         width,
         0,
@@ -43,8 +43,8 @@ class Walk {
         0,
         height,
         0,
-        duration * frameCount
-      ) / 100 + random(effort * 0.1) + Sketch.offset) % height,
+        duration * Sketch.tick
+      ) / 100 + (paused ? 0 : random(effort * 0.1)) + Sketch.offset) % height,
       isBlinking ? 6 : 2
     );
   }

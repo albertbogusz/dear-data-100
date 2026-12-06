@@ -1,6 +1,7 @@
 ArrayList<Walk> walks = new ArrayList<Walk>();
 final int FRAME_RATE = 120;
-static int offset;
+static int offset, tick;
+static boolean paused;
 Text text = new Text();
 
 void setup() {
@@ -30,10 +31,14 @@ void draw() {
   background(#0d0d0d);
   noStroke();
 
-  if (frameCount % (FRAME_RATE * 1.5) == 0) {
-    var randomWalk = walks.get((int)random(walks.size()));
-    offset = (int)random(randomWalk.duration);
-    text.update(formatTime(randomWalk.duration), randomWalk.effort * 10);
+  if (!paused) {
+    tick++;
+
+    if (tick % (FRAME_RATE * 1.5) == 0) {
+      var randomWalk = walks.get((int)random(walks.size()));
+      offset = (int)random(randomWalk.duration);
+      text.update(formatTime(randomWalk.duration), randomWalk.effort * 10);
+    }
   }
 
   for (var walk : walks) {
@@ -41,6 +46,12 @@ void draw() {
   }
 
   text.draw();
+}
+
+void keyPressed() {
+  if (key == ' ') {
+    paused = !paused;
+  }
 }
 
 void mouseWheel(MouseEvent e) {
