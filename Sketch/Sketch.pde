@@ -52,7 +52,12 @@ void draw() {
 void randomiseOffset() {
   var randomWalk = walks.get((int)random(walks.size()));
   offset = (int)random(randomWalk.duration);
-  text.update(formatTime(randomWalk.duration), randomWalk.effort * 10);
+
+  text.update(
+    formatTime(randomWalk.duration),
+    randomWalk.effort * 10,
+    randomWalk.withDog
+  );
 }
 
 void keyPressed() {
