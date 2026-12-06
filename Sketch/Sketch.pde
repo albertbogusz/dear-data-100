@@ -2,6 +2,7 @@ ArrayList<Walk> walks = new ArrayList<Walk>();
 final int FRAME_RATE = 120;
 static int offset, tick;
 static boolean paused;
+static Walk selectedWalk;
 Text text = new Text();
 
 void setup() {
@@ -50,13 +51,13 @@ void draw() {
 }
 
 void randomiseOffset() {
-  var randomWalk = walks.get((int)random(walks.size()));
-  offset = (int)random(randomWalk.duration);
+  selectedWalk = walks.get((int)random(walks.size()));
+  offset = (int)random(selectedWalk.duration);
 
   text.update(
-    formatTime(randomWalk.duration),
-    randomWalk.effort * 10,
-    randomWalk.withDog
+    formatTime(selectedWalk.duration),
+    selectedWalk.effort * 10,
+    selectedWalk.withDog
   );
 }
 

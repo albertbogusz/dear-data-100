@@ -30,6 +30,12 @@ class Walk {
     var isBlinking = withDog && isBlinkOn();
     fillBlinkColour(isBlinking);
 
+    var isSelected = this == Sketch.selectedWalk;
+
+    if (isSelected) {
+      stroke(#6f8dde);
+    }
+
     circle(
       map(
         activeKcal * Sketch.tick,
@@ -45,7 +51,9 @@ class Walk {
         0,
         duration * Sketch.tick
       ) / 100 + (paused ? 0 : random(effort * 0.1)) + Sketch.offset) % height,
-      isBlinking ? 6 : 2
+      isSelected ? 14 : isBlinking ? 6 : 2
     );
+
+    noStroke();
   }
 }
