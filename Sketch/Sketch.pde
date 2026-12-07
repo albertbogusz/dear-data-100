@@ -10,6 +10,7 @@ static int offset, tick;
 static boolean paused;
 static Walk selectedWalk;
 final Text text = new Text();
+static final color FG = #ced4f2;
 
 void setup() {
   surface.setTitle("Dear Data 100");

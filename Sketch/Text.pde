@@ -1,8 +1,17 @@
 class Text {
-  String label = "";
-  final int HIDDEN_FRAMES = 30;
+  String label, title;
+  String[] details;
   int size = 12, updatedAt = 0;
   boolean blinks;
+  final int HIDDEN_FRAMES = 30, INFO_SIZE = 12;
+
+  final color[] INFO_COLOURS = {
+    #65aaaf, // cyan
+    #6fbce2, // blue
+    #953695, // purple
+    #c25cc4, // magenta
+    #e586e7, // pink
+  };
 
   void draw() {
     if (frameCount - updatedAt < HIDDEN_FRAMES) {
@@ -13,10 +22,32 @@ class Text {
     textAlign(CENTER, CENTER);
     textSize(size);
     text(label, width / 2, height / 2);
+
+    fill(Sketch.FG);
+    textAlign(CENTER, TOP);
+    textSize(INFO_SIZE);
+    var lineHeight = textAscent() + textDescent();
+    var detailsTop = height - INFO_SIZE - details.length * lineHeight;
+    text(title, width / 2, detailsTop - 2 * lineHeight); // blank line after title
+
+    // rows are left-aligned as a block centred on the widest row
+    var maxWidth = 0f;
+    for (var row : details) {
+      maxWidth = max(maxWidth, textWidth(row));
+    }
+    var x = (width - maxWidth) / 2;
+
+    textAlign(LEFT, TOP);
+    for (var i = 0; i < details.length; i++) {
+      fill(INFO_COLOURS[i % INFO_COLOURS.length]);
+      text(details[i], x, detailsTop + i * lineHeight);
+    }
   }
 
   void update(Walk walk) {
     this.label = formatTime(walk.duration);
+    this.title = walk.title;
+    this.details = walk.details;
     this.size = walk.effort * 10;
     this.blinks = walk.withDog;
 
