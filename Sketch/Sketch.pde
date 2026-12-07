@@ -98,11 +98,7 @@ void randomiseOffset() {
   selectedWalk = walks.get((int)random(walks.size()));
   offset = (int)random(selectedWalk.duration);
 
-  text.update(
-    formatTime(selectedWalk.duration),
-    selectedWalk.effort * 10,
-    selectedWalk.withDog
-  );
+  text.update(selectedWalk);
 }
 
 void keyPressed() {

@@ -15,10 +15,10 @@ class Text {
     text(label, width / 2, height / 2);
   }
 
-  void update(String label, int size, boolean blinks) {
-    this.label = label;
-    this.size = size;
-    this.blinks = blinks;
+  void update(Walk walk) {
+    this.label = formatTime(walk.duration);
+    this.size = walk.effort * 10;
+    this.blinks = walk.withDog;
 
     // `frameCount` is only 0 in `setup()`
     updatedAt = frameCount == 0 ? -HIDDEN_FRAMES : frameCount;
