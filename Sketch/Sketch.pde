@@ -15,6 +15,7 @@ void setup() {
   surface.setTitle("Dear Data 100");
   size(804, 804);
   frameRate(FRAME_RATE);
+  textFont(createFont("Monospaced", 12));
 
   for (var row : loadTable("walks.csv", "header").rows()) {
     if (!isRowComplete(row)) {
