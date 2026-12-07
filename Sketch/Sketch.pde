@@ -3,7 +3,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.Collections;
 
 static final DateTimeFormatter DATE_FORMATTER = DateTimeFormatter.ofPattern("yyyy.MM.dd");
-String dateRangeLabel = "Data unavailable";
+String dateRangeLabel;
 ArrayList<Walk> walks = new ArrayList<Walk>();
 final int FRAME_RATE = 120;
 static int offset, tick;
@@ -34,21 +34,7 @@ void setup() {
     ));
   }
 
-  if (walks.isEmpty()) {
-    return;
-  }
-
-  var dates = walks.stream().map(walk -> walk.date).toList();
-  var dogWalks = walks.stream().filter(walk -> walk.withDog).count();
-  dateRangeLabel = "Data from %s to %s (%d %s, %d with dog)".formatted(
-    Collections.min(dates).format(DATE_FORMATTER),
-    Collections.max(dates).format(DATE_FORMATTER),
-    walks.size(),
-    walks.size() == 1 ? "walk" : "walks",
-    dogWalks
-  );
-
-  // pick initial offset and show the random walk's duration immediately
+  updateDateRangeLabel();
   randomiseOffset();
 }
 
@@ -81,7 +67,28 @@ void draw() {
   text.draw();
 }
 
+void updateDateRangeLabel() {
+  if (walks.isEmpty()) {
+    dateRangeLabel = "Data unavailable";
+    return;
+  }
+
+  var dates = walks.stream().map(walk -> walk.date).toList();
+  var dogWalks = walks.stream().filter(walk -> walk.withDog).count();
+  dateRangeLabel = "Data from %s to %s (%d %s, %d with dog)".formatted(
+    Collections.min(dates).format(DATE_FORMATTER),
+    Collections.max(dates).format(DATE_FORMATTER),
+    walks.size(),
+    walks.size() == 1 ? "walk" : "walks",
+    dogWalks
+  );
+}
+
 void randomiseOffset() {
+  if (walks.isEmpty()) {
+    return;
+  }
+
   selectedWalk = walks.get((int)random(walks.size()));
   offset = (int)random(selectedWalk.duration);
 
@@ -95,6 +102,13 @@ void randomiseOffset() {
 void keyPressed() {
   if (key == ' ') {
     paused = !paused;
+  } else if (key == 'd' && !walks.isEmpty()) {
+    var removed = walks.remove(walks.size() - 1);
+    updateDateRangeLabel();
+
+    if (removed == selectedWalk) {
+      randomiseOffset();
+    }
   }
 }
 
