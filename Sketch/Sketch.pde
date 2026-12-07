@@ -4,12 +4,12 @@ import java.util.Collections;
 
 static final DateTimeFormatter DATE_FORMATTER = DateTimeFormatter.ofPattern("yyyy.MM.dd");
 String dateRangeLabel;
-ArrayList<Walk> walks = new ArrayList<Walk>(), unpickedWalks = new ArrayList<Walk>();
+final ArrayList<Walk> walks = new ArrayList<Walk>(), unpickedWalks = new ArrayList<Walk>();
 final int FRAME_RATE = 120;
 static int offset, tick;
 static boolean paused;
 static Walk selectedWalk;
-Text text = new Text();
+final Text text = new Text();
 
 void setup() {
   surface.setTitle("Dear Data 100");

@@ -1,25 +1,21 @@
 class Walk {
-  LocalDate date;
+  final LocalDate date;
   String dayOfWeek;
-  boolean withDog;
-  int timeStarted, timeEnded, avgBpm, activeKcal, effort, duration;
-  float distance;
+  final boolean withDog;
+  final int timeStarted, timeEnded, avgBpm, activeKcal, effort, duration;
+  final float distance;
 
   Walk(String date, int timeStarted, int timeEnded, boolean withDog, float distance, int avgBpm, int activeKcal, int effort) {
     this.date = LocalDate.parse(date, Sketch.DATE_FORMATTER);
     this.dayOfWeek = this.date.getDayOfWeek().toString();
     this.timeStarted = timeStarted;
-    this.timeEnded = timeEnded;
+    // roll over to next day (add 24 hours in seconds)
+    this.timeEnded = timeEnded < timeStarted ? timeEnded + 24 * 3600 : timeEnded;
     this.withDog = withDog;
     this.distance = distance;
     this.avgBpm = avgBpm;
     this.activeKcal = activeKcal;
     this.effort = effort;
-
-    // roll over to next day
-    if (this.timeEnded < this.timeStarted) {
-      this.timeEnded += 24 * 3600; // add 24 hours in seconds
-    }
     this.duration = this.timeEnded - this.timeStarted;
   }
 
