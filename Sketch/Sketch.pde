@@ -4,7 +4,7 @@ import java.util.Collections;
 
 static final DateTimeFormatter DATE_FORMATTER = DateTimeFormatter.ofPattern("yyyy.MM.dd");
 String dateRangeLabel;
-ArrayList<Walk> walks = new ArrayList<Walk>();
+ArrayList<Walk> walks = new ArrayList<Walk>(), unpickedWalks = new ArrayList<Walk>();
 final int FRAME_RATE = 120;
 static int offset, tick;
 static boolean paused;
@@ -51,6 +51,7 @@ void draw() {
 void init() {
   tick = 0;
   walks.clear();
+  unpickedWalks.clear();
 
   for (var row : loadTable("walks.csv", "header").rows()) {
     if (!isRowComplete(row)) {
@@ -95,9 +96,12 @@ void randomiseOffset() {
     return;
   }
 
-  selectedWalk = walks.get((int)random(walks.size()));
-  offset = (int)random(selectedWalk.duration);
+  if (unpickedWalks.isEmpty()) {
+    unpickedWalks.addAll(walks);
+  }
 
+  selectedWalk = unpickedWalks.remove((int)random(unpickedWalks.size()));
+  offset = (int)random(selectedWalk.duration);
   text.update(selectedWalk);
 }
 
@@ -108,6 +112,7 @@ void keyPressed() {
     init();
   } else if (key == 'd' && !walks.isEmpty()) {
     var removed = walks.remove(walks.size() - 1);
+    unpickedWalks.remove(removed);
     updateDateRangeLabel();
 
     if (removed == selectedWalk) {
