@@ -36,7 +36,7 @@ void draw() {
   if (!paused) {
     tick++;
 
-    if (tick % (FRAME_RATE * 1.5) == 0) {
+    if (tick % (FRAME_RATE * 2.5) == 0) {
       randomiseOffset();
     }
   }
