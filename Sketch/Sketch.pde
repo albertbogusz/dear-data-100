@@ -16,26 +16,7 @@ void setup() {
   size(804, 804);
   frameRate(FRAME_RATE);
   textFont(createFont("Monospaced", 12));
-
-  for (var row : loadTable("walks.csv", "header").rows()) {
-    if (!isRowComplete(row)) {
-      continue;
-    }
-
-    walks.add(new Walk (
-      row.getString("Date (YYYY.MM.DD)"),
-      parseHrMinSecTime(row.getString("Time Started (HH:MM:SS)")),
-      parseHrMinSecTime(row.getString("Time Ended (HH:MM:SS)")),
-      row.getString("With Dog (True/False)").equals("True"),
-      row.getFloat("Distance (km)"),
-      row.getInt("Average Heart Rate (BPM)"),
-      row.getInt("Active Kilocalories"),
-      row.getInt("Effort (1-10)")
-    ));
-  }
-
-  updateDateRangeLabel();
-  randomiseOffset();
+  init();
 }
 
 void draw() {
@@ -65,6 +46,31 @@ void draw() {
   }
 
   text.draw();
+}
+
+void init() {
+  tick = 0;
+  walks.clear();
+
+  for (var row : loadTable("walks.csv", "header").rows()) {
+    if (!isRowComplete(row)) {
+      continue;
+    }
+
+    walks.add(new Walk (
+      row.getString("Date (YYYY.MM.DD)"),
+      parseHrMinSecTime(row.getString("Time Started (HH:MM:SS)")),
+      parseHrMinSecTime(row.getString("Time Ended (HH:MM:SS)")),
+      row.getString("With Dog (True/False)").equals("True"),
+      row.getFloat("Distance (km)"),
+      row.getInt("Average Heart Rate (BPM)"),
+      row.getInt("Active Kilocalories"),
+      row.getInt("Effort (1-10)")
+    ));
+  }
+
+  updateDateRangeLabel();
+  randomiseOffset();
 }
 
 void updateDateRangeLabel() {
@@ -102,6 +108,8 @@ void randomiseOffset() {
 void keyPressed() {
   if (key == ' ') {
     paused = !paused;
+  } else if (key == 'r') {
+    init();
   } else if (key == 'd' && !walks.isEmpty()) {
     var removed = walks.remove(walks.size() - 1);
     updateDateRangeLabel();
