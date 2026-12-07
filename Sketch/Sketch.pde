@@ -1,3 +1,9 @@
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.Collections;
+
+static final DateTimeFormatter DATE_FORMATTER = DateTimeFormatter.ofPattern("yyyy.MM.dd");
+String dateRangeLabel = "Data unavailable";
 ArrayList<Walk> walks = new ArrayList<Walk>();
 final int FRAME_RATE = 120;
 static int offset, tick;
@@ -27,6 +33,20 @@ void setup() {
     ));
   }
 
+  if (walks.isEmpty()) {
+    return;
+  }
+
+  var dates = walks.stream().map(walk -> walk.date).toList();
+  var dogWalks = walks.stream().filter(walk -> walk.withDog).count();
+  dateRangeLabel = "Data from %s to %s (%d %s, %d with dog)".formatted(
+    Collections.min(dates).format(DATE_FORMATTER),
+    Collections.max(dates).format(DATE_FORMATTER),
+    walks.size(),
+    walks.size() == 1 ? "walk" : "walks",
+    dogWalks
+  );
+
   // pick initial offset and show the random walk's duration immediately
   randomiseOffset();
 }
@@ -34,6 +54,16 @@ void setup() {
 void draw() {
   background(#0d0d0d);
   noStroke();
+
+  textAlign(CENTER, CENTER);
+  textSize(12);
+  fill(#ced4f2);
+
+  text(dateRangeLabel, width / 2, height * 0.025);
+
+  if (walks.isEmpty()) {
+    return;
+  }
 
   if (!paused) {
     tick++;

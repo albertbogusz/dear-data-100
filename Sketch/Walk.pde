@@ -1,6 +1,3 @@
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
-
 class Walk {
   LocalDate date;
   String dayOfWeek;
@@ -9,7 +6,7 @@ class Walk {
   float distance;
 
   Walk(String date, int timeStarted, int timeEnded, boolean withDog, float distance, int avgBpm, int activeKcal, int effort) {
-    this.date = LocalDate.parse(date, DateTimeFormatter.ofPattern("yyyy.MM.dd"));
+    this.date = LocalDate.parse(date, Sketch.DATE_FORMATTER);
     this.dayOfWeek = this.date.getDayOfWeek().toString();
     this.timeStarted = timeStarted;
     this.timeEnded = timeEnded;
