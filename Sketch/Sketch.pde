@@ -139,7 +139,7 @@ void randomiseOffset() {
 }
 
 boolean isBlinkOn() {
-  return millis() / 100 % 2 == 0;
+  return millis() / 200 % 4 == 0;
 }
 
 void fillBlinkColour(boolean isBlinkOn) {
