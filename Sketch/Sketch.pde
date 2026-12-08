@@ -49,6 +49,26 @@ void draw() {
   text.draw();
 }
 
+void mouseWheel(MouseEvent e) {
+  offset = max(15, offset + e.getCount() * (e.isAltDown() ? 16 : 2));
+}
+
+void keyPressed() {
+  if (key == ' ') {
+    paused = !paused;
+  } else if (key == 'r') {
+    init();
+  } else if (key == 'd' && !walks.isEmpty()) {
+    var removed = walks.remove(walks.size() - 1);
+    unpickedWalks.remove(removed);
+    updateDateRangeLabel();
+
+    if (removed == selectedWalk) {
+      randomiseOffset();
+    }
+  }
+}
+
 void init() {
   tick = 0;
   walks.clear();
@@ -104,26 +124,6 @@ void randomiseOffset() {
   selectedWalk = unpickedWalks.remove((int)random(unpickedWalks.size()));
   offset = (int)random(selectedWalk.duration);
   text.update(selectedWalk);
-}
-
-void keyPressed() {
-  if (key == ' ') {
-    paused = !paused;
-  } else if (key == 'r') {
-    init();
-  } else if (key == 'd' && !walks.isEmpty()) {
-    var removed = walks.remove(walks.size() - 1);
-    unpickedWalks.remove(removed);
-    updateDateRangeLabel();
-
-    if (removed == selectedWalk) {
-      randomiseOffset();
-    }
-  }
-}
-
-void mouseWheel(MouseEvent e) {
-  offset = max(15, offset + e.getCount() * (e.isAltDown() ? 16 : 2));
 }
 
 boolean isBlinkOn() {
