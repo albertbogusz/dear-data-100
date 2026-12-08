@@ -2,7 +2,7 @@ class Text {
   String label, title;
   String[] details;
   int size = 12, updatedAt = 0;
-  boolean blinks;
+  boolean blinks, hasSelection;
   final int HIDDEN_FRAMES = 30, INFO_SIZE = 12;
 
   final color[] DETAILS_COLOURS = {
@@ -14,7 +14,7 @@ class Text {
   };
 
   void draw() {
-    if (frameCount - updatedAt < HIDDEN_FRAMES) {
+    if (frameCount - updatedAt < HIDDEN_FRAMES || !hasSelection) {
       return;
     }
 
@@ -45,6 +45,11 @@ class Text {
   }
 
   void update(Walk walk) {
+    hasSelection = walk != null;
+    if (walk == null) { // using `!hasSelection` here gives `NullPointerException` warning in language server
+      return;
+    }
+
     this.label = formatTime(walk.duration);
     this.title = walk.title;
     this.details = walk.details;

@@ -46,7 +46,19 @@ void draw() {
     walk.draw();
   }
 
-  text.draw();
+  if (selectedWalk != null) {
+    text.draw();
+  }
+}
+
+void mousePressed() {
+  walks
+    .stream()
+    .filter(walk -> walk.clickedOn(5))
+    .findFirst()
+    .ifPresentOrElse(walk -> selectedWalk = walk, () -> selectedWalk = null);
+
+  text.update(selectedWalk);
 }
 
 void mouseWheel(MouseEvent e) {

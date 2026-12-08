@@ -5,6 +5,7 @@ class Walk {
   final float distance;
   final String title;
   final String[] details;
+  PVector position;
 
   Walk(String date, int timeStarted, int timeEnded, boolean withDog, float distance, int avgBpm, int activeKcal, int effort) {
     this.date = LocalDate.parse(date, Sketch.DATE_FORMATTER);
@@ -42,7 +43,7 @@ class Walk {
       stroke(#6f8dde);
     }
 
-    circle(
+    position = new PVector (
       map(
         activeKcal * Sketch.tick,
         0,
@@ -56,10 +57,20 @@ class Walk {
         height,
         0,
         duration * Sketch.tick
-      ) / 100 + (paused ? 0 : random(effort * 0.1)) + Sketch.offset) % height,
-      isSelected ? 14 : isBlinking ? 6 : 2
+      ) / 100 + (paused ? 0 : random(effort * 0.1)) + Sketch.offset) % height
     );
 
+    circle(position.x, position.y, isSelected ? 14 : isBlinking ? 6 : 2);
+
     noStroke();
+  }
+
+  boolean clickedOn(float region) {
+    return (
+      mouseX >= position.x - region &&
+      mouseX <= position.x + region &&
+      mouseY >= position.y - region &&
+      mouseY <= position.y + region
+    );
   }
 }
