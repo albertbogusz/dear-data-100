@@ -5,12 +5,12 @@ class Text {
   boolean blinks;
   final int HIDDEN_FRAMES = 30, INFO_SIZE = 12;
 
-  final color[] INFO_COLOURS = {
-    #65aaaf, // cyan
-    #6fbce2, // blue
-    #953695, // purple
-    #c25cc4, // magenta
-    #e586e7, // pink
+  final color[] DETAILS_COLOURS = {
+    #78dbe2, // cyan
+    #78aae2, // light blue
+    #7c78e2, // purple
+    #ad78e2, // violet
+    #df78e2, // pink
   };
 
   void draw() {
@@ -39,7 +39,7 @@ class Text {
 
     textAlign(LEFT, TOP);
     for (var i = 0; i < details.length; i++) {
-      fill(INFO_COLOURS[i % INFO_COLOURS.length]);
+      fill(DETAILS_COLOURS[i % DETAILS_COLOURS.length]);
       text(details[i], x, detailsTop + i * lineHeight);
     }
   }
