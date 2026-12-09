@@ -87,6 +87,8 @@ void keyPressed() {
     selectedWalk = null;
     updateDateRangeLabel();
     randomiseOffset();
+  } else if (key == 's') {
+    save("specks.png");
   }
 }
 
