@@ -1,9 +1,9 @@
 class Text {
   String label, title;
   String[] details;
-  int size = 12, updatedAt = 0;
+  int size = 12;
   boolean blinks, hasSelection;
-  final int HIDDEN_FRAMES = 30, DETAILS_SIZE = 12;
+  final int DETAILS_SIZE = 12;
 
   final color[] DETAILS_COLOURS = {
     #78dbe2, // cyan
@@ -14,14 +14,17 @@ class Text {
   };
 
   void draw() {
-    if (frameCount - updatedAt < HIDDEN_FRAMES || !hasSelection) {
+    if (!hasSelection) {
       return;
     }
 
-    fillBlinkColour(blinks && isBlinkOn());
-    textAlign(CENTER, CENTER);
-    textSize(size);
-    text(label, width / 2, height / 2);
+    // hide label near the end of each cycle, just before the next walk is picked (and always show while paused)
+    if (paused || tick % Sketch.SWITCH_FRAMES < Sketch.LABEL_FRAMES) {
+      fillBlinkColour(blinks && isBlinkOn());
+      textAlign(CENTER, CENTER);
+      textSize(size);
+      text(label, width / 2, height / 2);
+    }
 
     fill(Sketch.FG);
     textAlign(CENTER, TOP);
@@ -55,8 +58,5 @@ class Text {
     this.details = walk.details;
     this.size = walk.effort * 10;
     this.blinks = walk.withDog;
-
-    // `frameCount` is only 0 in `setup()`
-    updatedAt = frameCount == 0 ? -HIDDEN_FRAMES : frameCount;
   }
 }

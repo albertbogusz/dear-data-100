@@ -5,7 +5,12 @@ import java.util.Collections;
 static final DateTimeFormatter DATE_FORMATTER = DateTimeFormatter.ofPattern("yyyy.MM.dd");
 String dateRangeLabel;
 final ArrayList<Walk> walks = new ArrayList<Walk>(), unpickedWalks = new ArrayList<Walk>();
-final int FRAME_RATE = 120;
+
+static final int
+  FRAME_RATE = 120,
+  LABEL_FRAMES = FRAME_RATE * 2,
+  SWITCH_FRAMES = (FRAME_RATE * 5) / 2; // 2.5 sec
+
 static int offset, tick;
 static boolean paused;
 static Walk selectedWalk;
@@ -37,7 +42,7 @@ void draw() {
   if (!paused) {
     tick++;
 
-    if (tick % (FRAME_RATE * 2.5) == 0) {
+    if (tick % SWITCH_FRAMES == 0) {
       randomiseOffset();
     }
   }
