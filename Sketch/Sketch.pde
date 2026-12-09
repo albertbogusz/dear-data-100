@@ -70,14 +70,12 @@ void keyPressed() {
     paused = !paused;
   } else if (key == 'r') {
     init();
-  } else if (key == 'd' && !walks.isEmpty()) {
-    var removed = walks.remove(walks.size() - 1);
-    unpickedWalks.remove(removed);
+  } else if (key == 'd' && selectedWalk != null) {
+    walks.remove(selectedWalk);
+    unpickedWalks.remove(selectedWalk);
+    selectedWalk = null;
     updateDateRangeLabel();
-
-    if (removed == selectedWalk) {
-      randomiseOffset();
-    }
+    randomiseOffset();
   }
 }
 
