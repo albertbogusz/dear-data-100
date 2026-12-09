@@ -3,6 +3,7 @@
 An assignment for `#CreativeCoding`, part of the [IN1007 Programming in Java](https://curriculum.citystgeorges.ac.uk/subject/2026/IN1007) module @ [City St George's, University of London](https://www.citystgeorges.ac.uk). It is inspired by the [Dear Data](https://www.dear-data.com/theproject) project, using [Processing](https://processing.org) to explore creative coding and data visualisation.
 
 My topic is observations from various walks that I do, each one logged with the following data points:
+
 - Date (YYYY.MM.DD)
 - Time Started (HH:MM:SS)
 - Time Ended (HH:MM:SS)
@@ -11,6 +12,17 @@ My topic is observations from various walks that I do, each one logged with the 
 - Average Heart Rate (BPM)
 - Active Kilocalories
 - Effort (1-10)
+
+My sketch depicts each walk as a drifting speck of "dust" (or snowflakes if you're feeling festive). Each speck's movement is (roughly) determined by the data, with some randomness added. Walks I took with my dog blink and are brighter. Every 2.5 seconds, a new walk is picked at random and selected. Its duration appears in the middle of the screen, sized by how much effort the walk took, and its full details appear at the bottom of the sketch.
+
+Every walk is guaranteed to be shown before any repeats, as once a walk is picked it's set aside from the random pool until all the others have had a turn. This means you can let the sketch run on its own, but you can also interact with it:
+
+- Scroll the mouse wheel to shift the pattern (hold ALT to shift it faster).
+- Click a speck to select a different walk and see its details (click background to deselect).
+- SPACE pauses and resumes the non-scrolling movement.
+- R restarts the sketch with any data changes reloaded.
+- D removes the selected walk (if any) from the display and picks a new one.
+- S saves a screenshot to the sketch folder (`specks.png`).
 
 ## Structure
 
