@@ -2,6 +2,8 @@
 
 An assignment for `#CreativeCoding`, part of the [IN1007 Programming in Java](https://curriculum.citystgeorges.ac.uk/subject/2026/IN1007) module @ [City St George's, University of London](https://www.citystgeorges.ac.uk). It is inspired by the [Dear Data](https://www.dear-data.com/theproject) project, using [Processing](https://processing.org) to explore creative coding and data visualisation.
 
+![Screenshot](Sketch/specks.png)
+
 My topic is observations from various walks that I do, each one logged with the following data points:
 
 - Date (YYYY.MM.DD)
