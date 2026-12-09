@@ -3,7 +3,7 @@ class Text {
   String[] details;
   int size = 12, updatedAt = 0;
   boolean blinks, hasSelection;
-  final int HIDDEN_FRAMES = 30, INFO_SIZE = 12;
+  final int HIDDEN_FRAMES = 30, DETAILS_SIZE = 12;
 
   final color[] DETAILS_COLOURS = {
     #78dbe2, // cyan
@@ -25,9 +25,9 @@ class Text {
 
     fill(Sketch.FG);
     textAlign(CENTER, TOP);
-    textSize(INFO_SIZE);
+    textSize(DETAILS_SIZE);
     var lineHeight = textAscent() + textDescent();
-    var detailsTop = height - INFO_SIZE - details.length * lineHeight;
+    var detailsTop = height - DETAILS_SIZE - details.length * lineHeight;
     text(title, width / 2, detailsTop - 2 * lineHeight); // blank line after title
 
     // rows are left-aligned as a block centred on the widest row
