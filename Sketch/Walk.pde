@@ -1,8 +1,17 @@
 class Walk {
   final LocalDate date;
+
+  final int
+    timeStarted,
+    timeEnded,
+    avgBpm,
+    activeKcal,
+    effort,
+    duration;
+
   final boolean withDog;
-  final int timeStarted, timeEnded, avgBpm, activeKcal, effort, duration;
   final float distance;
+
   final String title;
   final String[] details;
   PVector position;

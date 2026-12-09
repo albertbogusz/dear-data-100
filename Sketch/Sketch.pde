@@ -2,20 +2,26 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.Collections;
 
-static final DateTimeFormatter DATE_FORMATTER = DateTimeFormatter.ofPattern("yyyy.MM.dd");
-String dateRangeLabel;
-final ArrayList<Walk> walks = new ArrayList<Walk>(), unpickedWalks = new ArrayList<Walk>();
-
 static final int
   FRAME_RATE = 120,
   LABEL_FRAMES = FRAME_RATE * 2,
   SWITCH_FRAMES = (FRAME_RATE * 5) / 2; // 2.5 sec
 
-static int offset, tick;
+final ArrayList<Walk>
+  walks = new ArrayList<Walk>(),
+  unpickedWalks = new ArrayList<Walk>();
+
+String dateRangeLabel;
 static boolean paused;
+static int
+  tick,
+  offset;
+
 static Walk selectedWalk;
 final Text text = new Text();
+
 static final color FG = #ced4f2;
+static final DateTimeFormatter DATE_FORMATTER = DateTimeFormatter.ofPattern("yyyy.MM.dd");
 
 void setup() {
   surface.setTitle("Dear Data 100");

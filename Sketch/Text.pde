@@ -1,9 +1,16 @@
 class Text {
-  String label, title;
-  String[] details;
+  boolean
+    hasSelection,
+    blinks;
+
+  String
+    label,
+    title;
+
   int size = 12;
-  boolean blinks, hasSelection;
   final int DETAILS_SIZE = 12;
+
+  String[] details;
 
   final color[] DETAILS_COLOURS = {
     #78dbe2, // cyan
